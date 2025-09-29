@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CSF Assignment</h1>
+        <p>Welcome mam We have compiled nearly everyones blog in a single website for your ease of access</p>
+    </header>
+    <main>
+        <form id="add-post-form">
+            <input type="text" id="post-title" placeholder="Blog Title" required>
+            <input type="text" id="post-author" placeholder="Your Name" required>
+            <textarea id="post-content" placeholder="Blog Content" required></textarea>
+            <button type="submit">Add Blog</button>
+        </form>
+        <div id="posts-container">
+            <!-- Posts will be loaded here -->
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
