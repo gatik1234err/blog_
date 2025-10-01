@@ -43,6 +43,7 @@ main {
 
 .post p {
     line-height: 1.6;
+    white-space: pre-wrap;
 }
 
 #add-post-form {
