@@ -41,6 +41,25 @@ main {
     color: #333;
 }
 
+.post h2 a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.read-more-link {
+    display: inline-block;
+    background-color: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.read-more-link:hover {
+    background-color: #555;
+}
+
 .post p {
     line-height: 1.6;
     white-space: pre-wrap;

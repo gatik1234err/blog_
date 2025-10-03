@@ -28,24 +28,11 @@ function displayPosts(posts) {
         const truncatedContent = post.content.length > 100 ? post.content.substring(0, 100) + '...' : post.content;
         const isTruncated = post.content.length > 100;
         postElement.innerHTML = `
-            <h2>${post.title}</h2>
+            <h2><a href="posts.html?id=${post.id}">${post.title}</a></h2>
             <p class="post-content">${truncatedContent}</p>
-            ${isTruncated ? '<button class="read-more-btn">Read More</button>' : ''}
+            ${isTruncated ? `<a href="posts.html?id=${post.id}" class="read-more-link">Read More</a>` : ''}
             <small>By ${post.author} on ${new Date(post.created_at).toLocaleDateString()}</small>
         `;
-        if (isTruncated) {
-            const readMoreBtn = postElement.querySelector('.read-more-btn');
-            const contentP = postElement.querySelector('.post-content');
-            readMoreBtn.addEventListener('click', () => {
-                if (contentP.textContent.endsWith('...')) {
-                    contentP.textContent = post.content;
-                    readMoreBtn.textContent = 'Read Less';
-                } else {
-                    contentP.textContent = truncatedContent;
-                    readMoreBtn.textContent = 'Read More';
-                }
-            });
-        }
         container.appendChild(postElement);
     });
 }

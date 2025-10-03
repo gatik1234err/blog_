@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>CSF Assignment</h1>
+        <p><a href="index.html">Back to Home</a></p>
+    </header>
+    <main>
+        <div id="post-container">
+            <!-- Post will be loaded here -->
+        </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // Replace with your Supabase URL and anon key
+        const SUPABASE_URL = 'https://garwylqqokreptpibick.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdhcnd5bHFxb2tyZXB0cGliaWNrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTkxNDc3MTcsImV4cCI6MjA3NDcyMzcxN30.bn6-LMJvgRyQU_yC1jmUruW3hqw084xCXjIABdDHVOY';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        async function fetchPost() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = urlParams.get('id');
+            if (!postId) {
+                document.getElementById('post-container').innerHTML = '<p>Post not found.</p>';
+                return;
+            }
+
+            const { data, error } = await supabase
+                .from('posts')
+                .select('*')
+                .eq('id', postId)
+                .single();
+
+            if (error) {
+                console.error('Error fetching post:', error);
+                document.getElementById('post-container').innerHTML = '<p>Error loading post.</p>';
+                return;
+            }
+
+            displayPost(data);
+        }
+
+        function displayPost(post) {
+            const container = document.getElementById('post-container');
+            container.innerHTML = `
+                <div class="post">
+                    <h2>${post.title}</h2>
+                    <p class="post-content">${post.content}</p>
+                    <small>By ${post.author} on ${new Date(post.created_at).toLocaleDateString()}</small>
+                </div>
+            `;
+        }
+
+        // Load post on page load
+        window.addEventListener('load', fetchPost);
+    </script>
+</body>
+</html>
